@@ -38,6 +38,28 @@ app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({extended: true, limit: '50mb'}));
 app.set('trust proxy', 1 /* number of proxies between user and server */)
 
+// --- Health / Version (for Cloud Run probes) ---
+const BUILD_TAG = process.env.BUILD_TAG || '2026-01-22-DEPLOY';
+
+app.get('/healthz', (req, res) => {
+  res.status(200).send('OK');
+});
+
+app.get('/version', (req, res) => {
+  res.status(200).json({ build: BUILD_TAG });
+});
+
+// --- Mock API (temporary) ---
+const MOCK_ACCOUNTS = [
+  { id: 'act_56540204', name: 'Meta Pro Portfolio (US)', currency: 'USD', timezone_name: 'America/Los_Angeles' },
+  { id: 'act_89146112', name: 'Global Commerce (EU)', currency: 'EUR', timezone_name: 'Europe/Paris' },
+  { id: 'act_90424906', name: 'Retargeting Ops (APAC)', currency: 'USD', timezone_name: 'Asia/Singapore' }
+];
+
+app.get('/api/adaccounts', (req, res) => {
+  res.json({ data: MOCK_ACCOUNTS });
+});
+
 // Rate limiter for the proxy
 const proxyLimiter = rateLimit({
     windowMs: 15 * 60 * 1000, // Set ratelimit window at 15min (in ms)
