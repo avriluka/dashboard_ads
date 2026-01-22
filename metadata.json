@@ -1,0 +1,5 @@
+{
+  "name": "Meta Ads Manager Pro AI",
+  "description": "Enterprise reporting dashboard for Meta Ads. Features BigQuery-backed historical data, multi-account insights, and AI recommendations.",
+  "requestFramePermissions": []
+}
